@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services Section with Connected Elements</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css">
+  <style>
+    /* Service Section Styles */
+    .service-us {
+      background-color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      padding: 80px 0;
+    }
+
+    /* Section title styling */
+    .section-title {
+      position: relative;
+      font-size: 40px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #000;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -10px;
+      width: 60px;
+      height: 4px;
+      background-color: #fe7743;
+      transform: translateX(-50%);
+    }
+
+    .section-subtitle {
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 40px;
+    }
+
+    /* Feature box styling */
+    .feature-box {
+      background-color: #e7e4e431;
+      padding: 25px 20px;
+      border-radius: 15px;
+      border: 1px solid rgba(218, 215, 215, 0.918);
+      box-shadow: 
+        0 5px 15px rgba(0, 0, 0, 0.05),
+        0 15px 35px rgba(0, 0, 0, 0.1),
+        0 5px 5px rgba(0, 0, 0, 0.08),
+        0 1px 3px rgba(0, 0, 0, 0.12);
+      transition: all 0.5s ease;
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Feature box dynamic border on hover */
+    .feature-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0;
+      background-color: #fe7743;
+      transition: height 0.5s ease;
+      z-index: -1;
+      opacity: 0.05;
+    }
+
+    .feature-box:hover::before {
+      height: 100%;
+    }
+
+    /* Orange accent border */
+    .feature-box::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 4px;
+      background-color: #fe7743;
+      transition: width 0.5s ease;
+    }
+
+    .feature-box:hover::after {
+      width: 100%;
+    }
+
+    /* Icon styling */
+    .icon-wrapper {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      position: relative;
+      box-shadow: 0 5px 15px rgba(254, 119, 67, 0.2);
+      transition: all 0.5s ease;
+    }
+
+    .feature-box:hover .icon-wrapper {
+      transform: translateY(-10px);
+      background: linear-gradient(135deg, #fe7743 0%, #ff9066 100%);
+    }
+
+    .icon-wrapper i {
+      font-size: 32px;
+      color: #fe7743;
+      transition: all 0.5s ease;
+    }
+
+    .feature-box:hover .icon-wrapper i {
+      color: #ffffff;
+    }
+
+    /* Title styling */
+    .feature-box h4 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #000;
+      transition: all 0.3s ease;
+    }
+
+    .feature-box:hover h4 {
+      color: #fe7743;
+    }
+
+    /* Content styling */
+    .feature-box p {
+      color: #555;
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    /* Button styling */
+    .btn-learn-more {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 20px;
+      background-color: transparent;
+      color: #000;
+      text-decoration: none;
+      border-radius: 30px;
+      border: 2px solid #fe7743;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      margin-top: auto;
+    }
+
+    .btn-learn-more span {
+      margin-right: 10px;
+    }
+
+    .btn-learn-more i {
+      transition: transform 0.3s ease;
+    }
+
+    .feature-box:hover .btn-learn-more {
+      background-color: #fe7743;
+      color: #fff;
+    }
+
+    .btn-learn-more:hover i {
+      transform: translateX(5px);
+    }
+
+    /* Central image styling */
+    .central-image-container {
+      position: relative;
+      padding: 20px;
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .central-image {
+      max-width: 100%;
+      height: auto;
+      z-index: 3;
+      position: relative;
+      transform: scale(0.9);
+      transition: all 0.8s ease;
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.1));
+    }
+
+    .central-image:hover {
+      transform: scale(1.05);
+    }
+
+    /* Orbit effect */
+    .orbit-container {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      transform: translate(-50%, -50%);
+      width: 225px;
+      height: 380px;
+      z-index: 1;
+    }
+  /* Orbit effect */
+  .orbit-containers {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 330px;
+      height: 330px;
+      z-index: 1;
+    }
+    .orbit {
+      position: absolute;
+      top: 0;
+      left: 97px;
+      width: 100%;
+      height: 100%;
+      border: 2px dashed rgba(254, 119, 67, 0.3);
+    
+      border-left: none;
+      /* border-radius: 50%;
+      animation: spin 30s linear infinite; */
+    }
+/*     
+    .orbitcircle {
+      position: absolute;
+      top: 0;
+      left:0;
+      width: 100%;
+      height: 100%;
+      border: 2px dashed rgba(254, 119, 67, 0.3);
+    
+      border-left: none;
+      border-radius: 50%;
+      animation: spin 30s linear infinite;
+    } */
+    .orbits {
+      position: absolute;
+      top: 0;
+      left: 370px;
+      width: 100%;
+      height: 100%;
+      border: 2px dashed rgba(254, 119, 67, 0.3);
+    
+      border-right: none;
+      /* border-radius: 50%;
+      animation: spin 30s linear infinite; */
+      z-index: 0;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Animation keyframes */
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* @keyframes pulse {
+      0% {
+        transform: scale(0.9);
+      }
+      50% {
+        transform: scale(1);
+      }
+      100% {
+        transform: scale(0.9);
+      }
+    } */
+
+    
+
+    /* Animation classes for features */
+    .animated {
+      animation-duration: 1s;
+      animation-fill-mode: both;
+    }
+
+    .fadeInLeft {
+      animation-name: fadeInLeft;
+    }
+
+    .fadeInRight {
+      animation-name: fadeInRight;
+    }
+
+    .pulse {
+      animation-name: pulse;
+      animation-duration: 3s;
+      animation-iteration-count: infinite;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 991px) {
+      .orbit-container {
+        width: 200px;
+        height: 200px;
+      }
+      
+      .feature-box {
+        min-height: 250px;
+      }
+      
+      .connection-line {
+        display: none;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .service-us {
+        padding: 60px 0;
+      }
+      
+      .section-title {
+        font-size: 32px;
+      }
+      
+      .feature-box {
+        min-height: auto;
+        margin-bottom: 20px;
+      }
+      
+      .central-image-container {
+        margin: 30px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Service Section -->
+  <section class="service-us py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">Solutions for your business</p>
+      </div>
+     
+      <div class="row align-items-center">
+        <!-- Left Column -->
+        <div class="col-lg-4">
+          <div class="row gy-4">
+            <div class="col-12">
+              <div class="feature-box animated fadeInLeft" style="animation-delay: 0.1s;">
+                <div class="icon-wrapper">
+                  <i class="fas fa-laptop-code"></i>
+                </div>
+                <h4>Web Development</h4>
+                <p>Custom websites and web applications that are fast, responsive, and designed to convert visitors into customers.</p>
+                <a href="#" class="btn-learn-more">
+                  <span>Learn More</span>
+                  <i class="fas fa-arrow-right"></i>
+                </a>
+                
+                <!-- Right dot for connection -->
+                <div class="connection-dot right-dot"></div>
+              </div>
+            </div>
+           
+            <div class="col-12">
+              <div class="feature-box animated fadeInLeft" style="animation-delay: 0.3s;">
+                <div class="icon-wrapper">
+                  <i class="fas fa-bullhorn"></i>
+                </div>
+                <h4>Digital Marketing</h4>
+                <p>Strategic marketing solutions to boost your online presence, increase traffic, and drive conversions.</p>
+                <a href="#" class="btn-learn-more">
+                  <span>Learn More</span>
+                  <i class="fas fa-arrow-right"></i>
+                </a>
+                
+                <!-- Connection line to center -->
+                <div class="connection-line bottom-left"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- Center Column -->
+        <div class="col-lg-4 text-center">
+          <div class="central-image-container">
+            <img src="images/chooseusimg.png" alt="Our Services" class="img-fluid central-image animated pulse">
+             <div class="orbit-containers">
+              <div class="orbitcircle"></div> </div>
+            <div class="orbit-container">
+              <div class="orbit"></div>
+             
+              <div class="orbits"></div>
+            </div>
+          </div>
+        </div>
+       
+        <!-- Right Column -->
+        <div class="col-lg-4">
+          <div class="row gy-4">
+            <div class="col-12">
+              <div class="feature-box animated fadeInRight" style="animation-delay: 0.1s;">
+                <div class="icon-wrapper">
+                  <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h4>App Development</h4>
+                <p>Native and cross-platform mobile applications that deliver exceptional user experiences across all devices.</p>
+                <a href="#" class="btn-learn-more">
+                  <span>Learn More</span>
+                  <i class="fas fa-arrow-right"></i>
+                </a>
+                
+                <!-- Connection line to center -->
+                <div class="connection-line top-right"></div>
+              </div>
+            </div>
+           
+            <div class="col-12">
+              <div class="feature-box animated fadeInRight" style="animation-delay: 0.3s;">
+                <div class="icon-wrapper">
+                  <i class="fas fa-paint-brush"></i>
+                </div>
+                <h4>Logo Design</h4>
+                <p>Distinctive and memorable brand identities that communicate your company's values and vision.</p>
+                <a href="#" class="btn-learn-more">
+                  <span>Learn More</span>
+                  <i class="fas fa-arrow-right"></i>
+                </a>
+                
+                <!-- Connection line to center -->
+                <div class="connection-line bottom-right"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Animation on scroll
+    document.addEventListener('DOMContentLoaded', function() {
+      // Add animation classes to elements
+      setTimeout(function() {
+        document.querySelectorAll('.feature-box').forEach(function(box) {
+          box.style.opacity = '1';
+          box.style.transform = 'translateY(0)';
+        });
+        
+        document.querySelectorAll('.btn-learn-more').forEach(function(btn) {
+          btn.style.opacity = '1';
+          btn.style.transform = 'translateY(0)';
+        });
+      }, 100);
+      
+      // Optional: Add intersection observer for more advanced animation
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('animated');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.feature-box').forEach(box => {
+          observer.observe(box);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

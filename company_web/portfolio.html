@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Solutions</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+     <!-- Bootstrap Icons -->
+     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Google Fonts - Fira Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style/portfolio.css">
+     <!-- <link rel="stylesheet" href="style/index.css">  -->
+     <link rel="stylesheet" href="./style/header.css">
+     
+</head>
+<body>
+    <!-- Enhanced Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top header-logo-section">
+        <div class="container ">
+            <div class="logo-section">
+            <a class="navbar-brand" href="index.html">
+                <img src="./images/logo.png" alt="Logo" class="logo-img">
+                <div class="logo-text">
+                    <span>Tech</span><br>
+                    <span class="slogan">Slogan</span>
+                </div>
+            </a>
+        </div>
+        
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </button>
+            
+           <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">
+                            <i class="fas fa-home nav-icon"></i>
+                            Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">
+                            <i class="fas fa-info-circle nav-icon"></i>
+                            About
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-cogs nav-icon"></i>
+                                Services
+                            </div>
+                            <i class="fas fa-chevron-down dropdown-icon"></i>
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                            <li>
+                                <a class="dropdown-item" href="./webDevelopment.html">
+                                    <i class="fas fa-laptop-code"></i>
+                                    Web Development
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="./digitalMarketing.html">
+                                    <i class="fas fa-bullhorn"></i>
+                                    Digital Marketing
+                                </a>
+                            </li>
+                        
+                            <li>
+                                <a class="dropdown-item" href="./ui&ux.html">
+                                    <i class="fas fa-paint-brush"></i>
+                                    Logo Design
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="./appDevelopment.html">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    App Development
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./portfolio.html">
+                            <i class="fas fa-project-diagram nav-icon"></i>
+                            Projects
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="contact.html">
+                            <i class="fas fa-envelope nav-icon"></i>
+                            Contact
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    
+     <!-- Header Section -->
+     <header class="header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h1>Our Portfolio <span style="color: var(--accent-color);">Website Logo Design</span> & <span style="color: var(--accent-color);">SEO Poster Design</span></h1>
+                    <!-- <p>Showcasing premium logo designs and SEO-optimized poster designs that elevate brands and drive engagement.</p> -->
+                    <a href="#portfolio" class="btn btn-primary mt-3">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </header>
+        
+       
+        
+        <!-- Portfolio Section -->
+        <div class="container py-5 " id="portfolio">
+            <!-- Tabs Navigation -->
+            <ul class="nav nav-tabs mb-4" id="myTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="logo-tab" data-bs-toggle="tab" data-bs-target="#logo" type="button" role="tab" aria-controls="logo" aria-selected="true">
+                        <i class="bi bi-brush me-2"></i>Logo & Poster Design
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="website-tab" data-bs-toggle="tab" data-bs-target="#website" type="button" role="tab" aria-controls="website" aria-selected="false">
+                        <i class="bi bi-laptop me-2"></i>Website Development
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="app-tab" data-bs-toggle="tab" data-bs-target="#app" type="button" role="tab" aria-controls="app" aria-selected="false">
+                        <i class="bi  bi-phone me-2"></i> App Development
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="seo-tab" data-bs-toggle="tab" data-bs-target="#seo" type="button" role="tab" aria-controls="seo" aria-selected="false">
+                        <i class="bi bi-megaphone me-2"></i>Digital Marketing 
+                    </button>
+                </li>
+            </ul>
+            
+            <!-- Tab Content -->
+            <div class="tab-content" id="myTabContent">
+                <!-- Logo Design Tab Content -->
+                <div class="tab-pane fade show active" id="logo" role="tabpanel" aria-labelledby="logo-tab">
+                    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="logo-content">
+                        <!-- Content will be dynamically loaded here -->
+                    </div>
+                </div>
+                
+                <!-- Website Design Tab Content -->
+                <div class="tab-pane fade" id="website" role="tabpanel" aria-labelledby="website-tab">
+                    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="website-content">
+                        <!-- Content will be dynamically loaded here -->
+                    </div>
+                </div>
+                
+                <!--  App Tab Content -->
+                <div class="tab-pane fade" id="app" role="tabpanel" aria-labelledby="app-tab">
+                    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="app-content">
+                        <!-- Content will be dynamically loaded here -->
+                    </div>
+                </div>
+                  <!-- seo Tab Content -->
+                  <div class="tab-pane fade" id="seo" role="tabpanel" aria-labelledby="seo-tab">
+                    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="seo-content">
+                        <!-- Content will be dynamically loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+      
+    
+        <!-- Template for cards -->
+        <template id="card-template">
+            <div class="col">
+                <div class="card ">
+                    <div class="card-img-container">
+                        <img class="card-img-top" alt="Project Image">
+                        <div class="card-img-overlay category"></div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title"></h5>
+                        <p class="card-text"></p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="#" class="btn btn-primary btn-sm view-details" target="_blank" >View Project</a>
+                       
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        
+ <!-- Modal for Enlarged Image -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg" style="position: relative;">
+    <div class="modal-content">
+      
+      <!-- Close button positioned absolutely at top-right -->
+      <div class="modal-footer p-3 " style="position: absolute; top: 0; right: 0;  background: transparent; border: none; z-index: 1051;">
+        <button type="button" class="btn btn-secondary btn-sm " style="padding: 0px 10px 0px 10px; font-size:24px;" data-bs-dismiss="modal" aria-label="Close">×</button>
+      </div>
+      
+      <div class="modal-body text-center p-3">
+        <img id="modalImage" src="" alt="Enlarged" class="img-fluid rounded" />
+      </div>
+    </div>
+  </div>
+</div>
+
+
+   
+
+            <!--footer  -->
+
+            <iframe src="./footer.html" width="100%" height="393px" style="margin-top: 0px;margin-bottom: 0px; "></iframe>
+
+            <!-- footer -->
+        
+    
+        
+
+
+    <!-- JavaScript for animations and interactivity -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+
+    
+    
+    <!-- Custom JavaScript -->
+    <script src="script/portfolio.js"></script>
+
+    
+  
+  
+  
+
+
+</body>
+</html>
